@@ -37,3 +37,8 @@ def secret(name, default=None):
     except Exception:
         pass
     return os.environ.get(name, default)
+
+# ---- Live web mode ----
+USER_AGENT = "ParvarishCoachBot/0.1 (educational parenting app)"
+LIVE_PAGES = 3      # how many trusted result pages to open per question
+LIVE_PASSAGES = 4   # passages sent to the model

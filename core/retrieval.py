@@ -1,11 +1,9 @@
-"""FAISS retrieval (+ optional Serper web fallback restricted to trusted domains)."""
+"""FAISS retrieval over your own indexed documents (optional: the app also works in live web mode)."""
 import json
-from urllib.parse import urlparse
 
-import requests
 import streamlit as st
 
-from .config import EMBED_MODEL, INDEX_DIR, TOP_K, TRUSTED_DOMAINS, secret
+from .config import EMBED_MODEL, INDEX_DIR, TOP_K
 
 
 @st.cache_resource(show_spinner="Loading knowledge base…")
@@ -42,26 +40,3 @@ def search(query: str, age_band: str, k: int = TOP_K):
         if len(out) == k:
             break
     return out
-
-
-def web_search(query: str, n: int = 3):
-    key = secret("SERPER_API_KEY")
-    if not key:
-        return []
-    sites = " OR ".join(f"site:{d}" for d in TRUSTED_DOMAINS)
-    try:
-        r = requests.post(
-            "https://google.serper.dev/search",
-            headers={"X-API-KEY": key, "Content-Type": "application/json"},
-            json={"q": f"{query} ({sites})", "num": n},
-            timeout=8,
-        )
-        r.raise_for_status()
-        items = r.json().get("organic", [])[:n]
-    except Exception:
-        return []
-    return [
-        {"text": it["snippet"], "title": it.get("title", ""), "publisher": urlparse(it.get("link", "")).netloc,
-         "year": "", "page": None, "url": it.get("link"), "score": 0.0}
-        for it in items if it.get("snippet")
-    ]
