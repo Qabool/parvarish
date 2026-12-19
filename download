@@ -1,0 +1,10 @@
+.streamlit/secrets.toml
+.env
+__pycache__/
+*.pyc
+.venv/
+feedback.csv
+# Source documents may be copyrighted: keep them out of the repo; commit only the built index.
+data/sources/*
+!data/sources/.gitkeep
+data/sources.json

@@ -7,7 +7,7 @@ from datetime import datetime, timezone
 
 import streamlit as st
 
-from core import config, lang, llm, prompts, retrieval, safety
+from core import config, lang, llm, prompts, retrieval, safety, web
 
 st.set_page_config(page_title="Parvarish Coach", page_icon="🌱", layout="centered")
 
@@ -65,22 +65,25 @@ def log_feedback(idx):
 messages = st.session_state.setdefault("messages", [])
 with st.sidebar:
     lang_choice = st.selectbox("Language / Zubaan / زبان", list(lang.LANG_OPTIONS),
-                               format_func=lambda k: lang.LANG_OPTIONS[k])
+                               format_func=lambda k: lang.LANG_OPTIONS[k], key="lang_choice")
     ui_code = lang_choice if lang_choice != "auto" else st.session_state.get("last_lang", "en")
     T = lang.ui(ui_code)
-    age = st.selectbox(T["age"], config.AGE_BANDS, index=1, format_func=lambda b: T["age_labels"][b])
-    module = st.radio(T["module"], list(T["modules"]), format_func=lambda m: T["modules"][m])
+    age = st.selectbox(T["age"], config.AGE_BANDS, index=1, format_func=lambda b: T["age_labels"][b], key="age")
+    module = st.radio(T["module"], list(T["modules"]), format_func=lambda m: T["modules"][m], key="module")
+    has_index = retrieval.load_store() is not None
+    has_serper = bool(config.secret("SERPER_API_KEY"))
     use_web = False
-    if config.secret("SERPER_API_KEY"):
-        use_web = st.toggle(T["web"], value=False)
+    if has_serper:
+        # Live mode is on by default; with no FAISS index it is the only source, so the toggle is hidden.
+        use_web = st.toggle(T["web"], value=True, key="use_web_toggle") if has_index else True
 
 # ---------------- header ----------------
 st.title(T["title"])
 st.caption(T["tagline"])
 st.info(T["disclaimer"])
 
-if retrieval.load_store() is None:
-    st.error(T["no_index"])
+if not has_index and not has_serper:
+    st.error(T["no_sources"])
     st.stop()
 
 if not messages:
@@ -104,7 +107,7 @@ for i, m in enumerate(messages):
     render(m, i)
 
 # ---------------- chat ----------------
-prompt = st.chat_input(T["placeholder"])
+prompt = st.chat_input(T["placeholder"], key="chat")
 if prompt:
     reply_lang = lang_choice if lang_choice != "auto" else lang.detect_lang(prompt)
     st.session_state["last_lang"] = reply_lang
@@ -132,7 +135,13 @@ if prompt:
             with st.spinner(RT["thinking"]):
                 chunks = retrieval.search(prompt, age)
                 if use_web:
-                    chunks += retrieval.web_search(prompt)
+                    if reply_lang == "en":
+                        web_q = prompt[:200]
+                    else:  # Urdu / Roman Urdu: turn the message into an English search query first
+                        st.session_state["calls"].append(time.time())
+                        count_call()
+                        web_q = llm.rewrite_query(prompt, age)
+                    chunks += web.live_context(web.add_age_terms(web_q, age))
                 msgs = prompts.build_messages(prompt, history, chunks, age, reply_lang, module)
                 st.session_state["calls"].append(time.time())
                 count_call()

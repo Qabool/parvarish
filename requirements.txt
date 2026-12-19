@@ -7,3 +7,4 @@ torch
 pypdf>=4.0
 numpy
 requests
+beautifulsoup4>=4.12

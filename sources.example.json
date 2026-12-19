@@ -1,0 +1,20 @@
+{
+  "nurturing_care_framework.pdf": {
+    "title": "Nurturing Care Framework for Early Childhood Development",
+    "publisher": "WHO / UNICEF / World Bank",
+    "year": 2018,
+    "age_bands": ["0-2", "3-5"]
+  },
+  "parenting_for_lifelong_health_teens.pdf": {
+    "title": "Parenting for Lifelong Health – Teens",
+    "publisher": "WHO",
+    "year": 2022,
+    "age_bands": ["13-18"]
+  },
+  "positive_discipline_general.pdf": {
+    "title": "Example document that applies to every age",
+    "publisher": "AAP",
+    "year": 2018,
+    "age_bands": ["all"]
+  }
+}
