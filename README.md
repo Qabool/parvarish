@@ -17,6 +17,12 @@ pip install -r requirements.txt
 cp .streamlit/secrets.toml.example .streamlit/secrets.toml   # then add your keys
 ```
 
+## Interface
+- Gradient hero banner, always-visible disclaimer, and a settings card with age pills, module pills and a language selector (works on phones without opening the sidebar).
+- Clickable starter questions in the chosen language (hidden after the first message), step-by-step progress ("Searching trusted sources…", "Writing your answer…"), animated answers, a Sources panel, thumbs feedback, "Save answer" download and a "New conversation" button.
+- Urdu messages switch to right-to-left, including numbered lists.
+- Colours and fonts: `.streamlit/config.toml` (theme) and `core/ui_style.py` (CSS). Change the palette there.
+
 ## Live mode: search and fetch trusted websites
 With `SERPER_API_KEY` set, the app can work **without any FAISS index**:
 

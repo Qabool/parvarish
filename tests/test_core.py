@@ -35,6 +35,17 @@ def test_messages_complete():
             assert safety.message(cat, code)
 
 
+
+
+def test_starters_are_safe_and_detected():
+    for code, bands in lang.STARTERS.items():
+        for band, items in bands.items():
+            assert len(items) == 3
+            for q in items:
+                assert safety.check(q) is None, q
+                assert lang.detect_lang(q) == code, (code, q)
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

@@ -94,3 +94,73 @@ UI = {
 
 def ui(code):
     return UI.get(code, UI["en"])
+
+
+# ---------------- extra strings for the redesigned interface ----------------
+_EXTRA = {
+    "en": {
+        "age_short": {"0-2": "0–2 yrs", "3-5": "3–5 yrs", "6-12": "6–12 yrs", "13-18": "13–18 yrs"},
+        "module_help": {"coach": "Understand what is going on and what to try",
+                        "script": "Ready-to-use sentences for the moment",
+                        "habit": "One small practice for the week"},
+        "badges": ["Evidence-based", "Cited sources", "English · Roman Urdu · اردو"],
+        "new_chat": "New conversation", "download": "Save answer", "try": "Try one of these",
+        "searching": "Searching trusted sources…", "writing": "Writing your answer…", "done": "Done",
+        "about": "**How it works**\n\n- Answers draw on WHO, UNICEF, AAP and other recognised sources.\n- Every answer shows its sources.\n- Safety-related messages get a fixed, reviewed reply.",
+        "privacy": "Your messages are not stored by this app. They are processed by Groq, and by Serper when live search is on.",
+    },
+    "rur": {
+        "age_short": {"0-2": "0–2 saal", "3-5": "3–5 saal", "6-12": "6–12 saal", "13-18": "13–18 saal"},
+        "module_help": {"coach": "Samjhein kya ho raha hai aur kya karein",
+                        "script": "Usi waqt kaam aane wale jumlay",
+                        "habit": "Is hafte ke liye aik chhoti aadat"},
+        "badges": ["Saboot par mabni", "Hawala-jaat ke sath", "English · Roman Urdu · اردو"],
+        "new_chat": "Nayi guftagu", "download": "Jawab mehfooz karein", "try": "Inmein se koi aazmayein",
+        "searching": "Mu'tabar mawakhiz mein talash ho rahi hai…", "writing": "Jawab likha ja raha hai…", "done": "Mukammal",
+        "about": "**Yeh kaise kaam karta hai**\n\n- Jawab WHO, UNICEF, AAP aur dusre mu'tabar mawakhiz par mabni hain.\n- Har jawab ke sath uske mawakhiz dikhaye jate hain.\n- Hifazat se mutalliq paigham par pehle se manzoor shuda jawab diya jata hai.",
+        "privacy": "Is app mein aap ke paighamat mehfooz nahi kiye jate. Unhein Groq, aur live talash on ho to Serper, process karte hain.",
+    },
+    "ur": {
+        "age_short": {"0-2": "0–2 سال", "3-5": "3–5 سال", "6-12": "6–12 سال", "13-18": "13–18 سال"},
+        "module_help": {"coach": "سمجھیں کیا ہو رہا ہے اور کیا کریں",
+                        "script": "اسی وقت کام آنے والے جملے",
+                        "habit": "اس ہفتے کے لیے ایک چھوٹی عادت"},
+        "badges": ["ثبوت پر مبنی", "حوالہ جات کے ساتھ", "English · Roman Urdu · اردو"],
+        "new_chat": "نئی گفتگو", "download": "جواب محفوظ کریں", "try": "ان میں سے کوئی آزمائیں",
+        "searching": "معتبر ذرائع میں تلاش ہو رہی ہے…", "writing": "جواب لکھا جا رہا ہے…", "done": "مکمل",
+        "about": "**یہ کیسے کام کرتا ہے**\n\n- جوابات WHO، UNICEF، AAP اور دیگر معتبر ذرائع پر مبنی ہیں۔\n- ہر جواب کے ساتھ اس کے حوالہ جات دکھائے جاتے ہیں۔\n- حفاظت سے متعلق پیغام پر پہلے سے منظور شدہ جواب دیا جاتا ہے۔",
+        "privacy": "اس ایپ میں آپ کے پیغامات محفوظ نہیں کیے جاتے۔ انہیں Groq، اور لائیو تلاش آن ہو تو Serper، پراسیس کرتے ہیں۔",
+    },
+}
+for _code, _extra in _EXTRA.items():
+    UI[_code].update(_extra)
+
+STARTERS = {
+    "en": {
+        "0-2": ["My toddler has meltdowns when I say no", "My 18-month-old refuses to go to bed", "How do I respond when my toddler bites or hits other kids?"],
+        "3-5": ["My 4-year-old says no to everything", "My preschooler is shy and won't talk to other kids", "How do I handle tantrums in public?"],
+        "6-12": ["My child refuses to do homework", "My 8-year-old and her brother fight all the time", "How can I reduce screen-time battles?"],
+        "13-18": ["My teenager has stopped talking to me", "My 15-year-old is always on his phone", "How do I talk to my teen about grades without a fight?"],
+    },
+    "rur": {
+        "0-2": ["Mera chhota bachcha 'nahi' sun kar rone lagta hai", "Mera 18 mahine ka bachcha sone se inkaar karta hai", "Bachcha dusron ko kaat leta hai, kya karun?"],
+        "3-5": ["Mera 4 saal ka bachcha har baat par nahi kehta hai", "Mera bachcha sharmeela hai aur dusre bachon se baat nahi karta", "Bazaar mein bachcha zid kare to kya karun?"],
+        "6-12": ["Mera bachcha homework karne se inkaar karta hai", "Mere bachay aapas mein bohat larte hain", "Mobile ki zid kaise kam karun?"],
+        "13-18": ["Mera beta mujh se baat nahi karta", "Meri beti hamesha mobile par rehti hai", "Parhai ke bare mein jhagray ke baghair baat kaise karun?"],
+    },
+    "ur": {
+        "0-2": ["جب میں منع کروں تو میرا ننھا بچہ رونے لگتا ہے", "میرا 18 ماہ کا بچہ سونے سے انکار کرتا ہے", "بچہ دوسروں کو کاٹ لیتا ہے، میں کیا کروں؟"],
+        "3-5": ["میرا 4 سال کا بچہ ہر بات پر نہیں کہتا ہے", "میرا بچہ شرمیلا ہے اور دوسرے بچوں سے بات نہیں کرتا", "بازار میں بچہ ضد کرے تو کیا کروں؟"],
+        "6-12": ["میرا بچہ ہوم ورک کرنے سے انکار کرتا ہے", "میرے بچے آپس میں بہت لڑتے ہیں", "موبائل کی ضد کیسے کم کروں؟"],
+        "13-18": ["میرا بیٹا مجھ سے بات نہیں کرتا", "میری بیٹی ہر وقت موبائل پر رہتی ہے", "پڑھائی کے بارے میں جھگڑے کے بغیر بات کیسے کروں؟"],
+    },
+}
+
+
+_MODULE_SHORT = {
+    "en": {"coach": "Coach", "script": "Say this", "habit": "Habit goal"},
+    "rur": {"coach": "Coach", "script": "Yeh kahein", "habit": "Aadat"},
+    "ur": {"coach": "کوچ", "script": "یہ کہیں", "habit": "عادت"},
+}
+for _code, _m in _MODULE_SHORT.items():
+    UI[_code]["module_short"] = _m
