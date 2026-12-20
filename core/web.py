@@ -202,7 +202,7 @@ def live_context(query, n_pages=LIVE_PAGES, per_page=2, k=LIVE_PASSAGES):
     cands = []
     for it, text in zip(results, texts):
         host = (urlparse(it["link"]).hostname or "").removeprefix("www.")
-        base = {"title": it.get("title", ""), "publisher": host, "year": "", "page": None, "url": it["link"]}
+        base = {"title": it.get("title", ""), "publisher": host, "year": "", "page": None, "url": it["link"], "origin": "web"}
         got = rank(to_passages(text), query, per_page) if text else []
         if got:
             cands += [{**base, "text": p, "score": s} for s, p in got]

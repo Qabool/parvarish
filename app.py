@@ -81,7 +81,8 @@ messages = st.session_state.setdefault("messages", [])
 lang_choice = st.session_state.get("lang_choice", "auto")
 ui_code = lang_choice if lang_choice != "auto" else st.session_state.get("last_lang", "en")
 T = lang.ui(ui_code)
-has_index = retrieval.load_store() is not None
+kb = retrieval.kb_status()
+has_index = kb["state"] == "ok"
 has_serper = bool(config.secret("SERPER_API_KEY"))
 
 use_web = False
@@ -92,6 +93,13 @@ with st.sidebar:
     elif has_serper:
         use_web = True  # live mode is the only source when there is no FAISS index
     st.caption(T["privacy"])
+    st.divider()
+    if kb["state"] == "ok":
+        st.caption(f"📚 Knowledge base loaded: {kb['chunks']} passages ({kb['model'].split('/')[-1]})")
+    elif kb["state"] == "missing":
+        st.warning("Knowledge base files not found (index/faiss.index and index/chunks.json). Answers use live web search only.")
+    else:
+        st.error("Knowledge base failed to load: " + kb["error"])
 
 if not has_index and not has_serper:
     st.error(T["no_sources"])

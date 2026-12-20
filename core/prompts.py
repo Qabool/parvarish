@@ -38,12 +38,13 @@ MODULES = {
 
 
 def format_source(i, c):
+    icon = "🌐" if c.get("origin") == "web" else "📚"
     if c.get("url"):
         page = f", p. {c['page']}" if c.get("page") else ""
-        return f"**[{i}]** [{c.get('title') or c['url']}]({c['url']}) — {c.get('publisher', '')}{page}"
+        return f"{icon} **[{i}]** [{c.get('title') or c['url']}]({c['url']}) — {c.get('publisher', '')}{page}"
     tail = ", ".join(str(x) for x in [c.get("publisher"), c.get("year")] if x)
     page = f", p. {c['page']}" if c.get("page") else ""
-    return f"**[{i}]** {c.get('title', '')} — {tail}{page}"
+    return f"{icon} **[{i}]** {c.get('title', '')} — {tail}{page}"
 
 
 def build_context(chunks):
