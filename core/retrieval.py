@@ -19,15 +19,21 @@ def load_store():
     chunks = json.loads(meta_path.read_text(encoding="utf-8"))
     if index.ntotal != len(chunks):
         raise RuntimeError(f"Index has {index.ntotal} vectors but chunks.json has {len(chunks)} rows. They must match.")
-    return index, chunks, SentenceTransformer(EMBED_MODEL)
+    info_path = INDEX_DIR / "meta.json"   # tells the app which embedding model built the index
+    info = json.loads(info_path.read_text(encoding="utf-8")) if info_path.exists() else {}
+    info.setdefault("model", EMBED_MODEL)
+    info.setdefault("query_prefix", "query: ")
+    info.setdefault("normalize", True)
+    info.setdefault("multilingual", True)
+    return index, chunks, SentenceTransformer(info["model"]), info
 
 
 def search(query: str, age_band: str, k: int = TOP_K):
     store = load_store()
     if store is None:
         return []
-    index, chunks, model = store
-    q = model.encode(["query: " + query], normalize_embeddings=True).astype("float32")
+    index, chunks, model, info = store
+    q = model.encode([info["query_prefix"] + query], normalize_embeddings=info["normalize"]).astype("float32")
     scores, ids = index.search(q, k * 6)  # over-fetch, then filter by age band
     out = []
     for score, i in zip(scores[0], ids[0]):
@@ -40,3 +46,9 @@ def search(query: str, age_band: str, k: int = TOP_K):
         if len(out) == k:
             break
     return out
+
+
+def is_multilingual():
+    """False when the index was built with an English-only model (then non-English questions are translated first)."""
+    store = load_store()
+    return True if store is None else bool(store[3].get("multilingual", True))

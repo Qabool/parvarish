@@ -11,7 +11,7 @@ EMBED_MODEL = "intfloat/multilingual-e5-small"
 
 AGE_BANDS = ["0-2", "3-5", "6-12", "13-18"]
 TOP_K = 4                 # passages sent to the model (keep small: free-tier token limits are tight)
-MAX_CHUNK_CHARS = 900
+MAX_CHUNK_CHARS = 1000
 HISTORY_TURNS = 2         # previous exchanges sent to the model
 MAX_OUTPUT_TOKENS = 1400  # gpt-oss models spend some of this on reasoning
 
@@ -20,8 +20,8 @@ DAILY_BUDGET = 800            # shared across all visitors; keep below your Groq
 
 # Used only when the "search trusted websites" option is on and a Serper key exists.
 TRUSTED_DOMAINS = [
-    "who.int", "unicef.org", "healthychildren.org", "aap.org",
-    "cdc.gov", "developingchild.harvard.edu", "nhs.uk",
+    # AAP / HealthyChildren.org are left out on purpose: their terms restrict AI use. Add them only with written permission.
+    "who.int", "unicef.org", "cdc.gov", "nhs.uk",
 ]
 
 # Add VERIFIED helplines here (or in secrets as HELPLINES). Shown under safety messages.

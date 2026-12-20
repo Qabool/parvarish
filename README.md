@@ -27,7 +27,7 @@ cp .streamlit/secrets.toml.example .streamlit/secrets.toml   # then add your key
 With `SERPER_API_KEY` set, the app can work **without any FAISS index**:
 
 1. For Urdu or Roman Urdu messages, a small Groq call first rewrites the question as a short English search query.
-2. Serper searches only the allowlisted domains (`TRUSTED_DOMAINS` in `core/config.py`: who.int, unicef.org, healthychildren.org, aap.org, cdc.gov, developingchild.harvard.edu, nhs.uk).
+2. Serper searches only the allowlisted domains (`TRUSTED_DOMAINS` in `core/config.py`: who.int, unicef.org, cdc.gov, nhs.uk). AAP and HealthyChildren.org are excluded on purpose because their terms restrict AI use; add them only with written permission.
 3. The top 3 pages (HTML or PDF) are opened live, the most relevant passages are extracted, and the model answers with citations that link to the page.
 
 Safeguards: only https pages on the allowlist are opened (including after redirects), robots.txt is respected, downloads are size-capped, pages are cached in memory for 6 hours, and page text is treated as reference material, never as instructions. If a page cannot be fetched, the search snippet is used instead.
@@ -37,12 +37,18 @@ If you also build an index, the app uses both and a sidebar toggle turns live se
 Edit `USER_AGENT` in `core/config.py` to include a contact URL or email before launch.
 
 ## Build the knowledge base (optional)
-1. Put PDFs / .txt files in `data/sources/` (only documents whose licence allows reuse; WHO publications are typically CC BY-NC-SA).
-2. `cp data/sources.example.json data/sources.json` and describe each file: title, publisher, year, `age_bands` (`"0-2"`, `"3-5"`, `"6-12"`, `"13-18"` or `"all"`).
-3. `python scripts/ingest.py` creates `index/faiss.index` and `index/chunks.json`.
-4. Commit the two files in `index/` (not the PDFs).
+1. Put your PDFs in `data/sources/` (only documents whose licence allows reuse; see `NOTICE.md`).
+2. **Look inside first:** `python scripts/ingest.py inspect` shows page counts, PDF bookmarks, blank or scanned pages and a text sample. Add `--pages` for a page-by-page list. Check that Urdu text reads correctly; if it is garbled, index the English version instead.
+3. `cp data/sources.example.json data/sources.json`, rename the keys to your file names, and fill in title, publisher, year, url, `age_bands` and `pages` (or `sections` for different page ranges and age bands in one file).
+4. `python scripts/ingest.py build` creates `index/faiss.index`, `index/chunks.json` and `index/meta.json`. It removes running headers, reference lists and contents pages, and drops duplicates. Only files listed in `sources.json` are indexed.
+5. `python scripts/ingest.py search "my 4-year-old says no to everything" --age 3-5` shows what the app would retrieve. Try 10 to 15 realistic questions in each age band before you deploy.
+6. Commit `index/` (not the PDFs) and push.
 
-**Bringing your own FAISS files?** They must match this format: same embedding model (`intfloat/multilingual-e5-small`, passages embedded with the `"passage: "` prefix, vectors normalised, inner-product index) and a row-aligned `chunks.json`, a list of objects with `text`, `title`, `publisher`, `year`, `page`, `age_bands`.
+**Already embedded the PDFs in Colab with LangChain?** Put `index.faiss` and `index.pkl` in a folder, edit `data/sources.json` (file names, titles, page ranges, age bands) and run
+`python scripts/convert_langchain_index.py path/to/folder --model sentence-transformers/all-MiniLM-L6-v2`.
+It cleans the chunks, fixes the metadata and writes `index/`, including `meta.json`, which tells the app which embedding model to use for questions. English-only models work: Urdu and Roman Urdu questions are translated to English first (one extra Groq call).
+
+**Bringing your own FAISS files?** They must match this format: same embedding model (`intfloat/multilingual-e5-small`, passages embedded with the `"passage: "` prefix, vectors normalised, inner-product index) and a row-aligned `chunks.json`, a list of objects with `text`, `title`, `publisher`, `year`, `url`, `page`, `age_bands`.
 
 ## Run
 ```bash
@@ -61,4 +67,4 @@ streamlit run app.py
 - [ ] Test with 10–15 parents; check the thumbs up/down log in `feedback.csv` (ratings only, no conversation text).
 
 ## Tests
-`python tests/test_core.py` and `python tests/test_web.py`
+`python tests/test_core.py`, `python tests/test_web.py` and `python tests/test_ingest.py` (the last one needs `pip install reportlab`)

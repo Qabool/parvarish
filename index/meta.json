@@ -1,0 +1,10 @@
+{
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "metric": "l2",
+  "query_prefix": "",
+  "normalize": false,
+  "multilingual": false,
+  "built_utc": "2026-12-20T04:43:37.274723+00:00",
+  "chunks": 283,
+  "converted_from": "langchain-faiss"
+}

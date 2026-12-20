@@ -200,16 +200,17 @@ if prompt:
             holder = st.empty()
             with holder.container():
                 with st.status(RT["thinking"], expanded=False) as status:
-                    chunks = retrieval.search(prompt, age)
+                    search_q = prompt
+                    if reply_lang != "en" and (use_web or not retrieval.is_multilingual()):
+                        # the knowledge base and trusted websites are English: turn the message into an English query first
+                        status.update(label=RT["searching"])
+                        st.session_state["calls"].append(time.time())
+                        count_call()
+                        search_q = llm.rewrite_query(prompt, age)
+                    chunks = retrieval.search(search_q, age)
                     if use_web:
                         status.update(label=RT["searching"])
-                        if reply_lang == "en":
-                            web_q = prompt[:200]
-                        else:  # Urdu / Roman Urdu: turn the message into an English search query first
-                            st.session_state["calls"].append(time.time())
-                            count_call()
-                            web_q = llm.rewrite_query(prompt, age)
-                        chunks += web.live_context(web.add_age_terms(web_q, age))
+                        chunks += web.live_context(web.add_age_terms(search_q[:200], age))
                     status.update(label=RT["writing"])
                     msgs = prompts.build_messages(prompt, history, chunks, age, reply_lang, module)
                     st.session_state["calls"].append(time.time())

@@ -14,7 +14,9 @@ HTML = """<html><body><nav>Menu menu menu menu menu menu menu menu menu menu men
 
 def test_is_trusted():
     assert web.is_trusted("https://www.who.int/publications/x")
-    assert web.is_trusted("https://www.healthychildren.org/English/a.aspx")
+    assert web.is_trusted("https://www.cdc.gov/parenting-toddlers/about")
+    assert not web.is_trusted("https://www.healthychildren.org/English/a.aspx")   # AAP terms restrict AI use
+    assert not web.is_trusted("https://www.aap.org/en/")
     assert not web.is_trusted("http://who.int/x")            # not https
     assert not web.is_trusted("https://evilwho.int/x")        # look-alike domain
     assert not web.is_trusted("https://who.int.evil.com/x")   # suffix trick

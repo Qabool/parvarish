@@ -39,7 +39,8 @@ MODULES = {
 
 def format_source(i, c):
     if c.get("url"):
-        return f"**[{i}]** [{c.get('title') or c['url']}]({c['url']}) — {c.get('publisher', '')}"
+        page = f", p. {c['page']}" if c.get("page") else ""
+        return f"**[{i}]** [{c.get('title') or c['url']}]({c['url']}) — {c.get('publisher', '')}{page}"
     tail = ", ".join(str(x) for x in [c.get("publisher"), c.get("year")] if x)
     page = f", p. {c['page']}" if c.get("page") else ""
     return f"**[{i}]** {c.get('title', '')} — {tail}{page}"

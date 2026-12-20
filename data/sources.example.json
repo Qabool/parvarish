@@ -1,20 +1,40 @@
 {
-  "nurturing_care_framework.pdf": {
-    "title": "Nurturing Care Framework for Early Childhood Development",
-    "publisher": "WHO / UNICEF / World Bank",
+  "_note": "Keys must match the PDF file names in data/sources/. pages = '5-40, 45-60' (1-based). Run 'python scripts/ingest.py inspect' first to find page ranges. age_bands: 0-2, 3-5, 6-12, 13-18 or all.",
+
+  "9789241514064-eng.pdf": {
+    "title": "Nurturing care for early childhood development: a framework",
+    "publisher": "WHO / UNICEF / World Bank Group",
     "year": 2018,
-    "age_bands": ["0-2", "3-5"]
+    "url": "https://apps.who.int/iris/bitstream/handle/10665/272603/9789241514064-eng.pdf",
+    "age_bands": ["0-2", "3-5"],
+    "pages": "all"
   },
-  "parenting_for_lifelong_health_teens.pdf": {
-    "title": "Parenting for Lifelong Health – Teens",
+
+  "9789240065505-eng.pdf": {
+    "title": "WHO guidelines on parenting interventions to prevent maltreatment and enhance parent-child relationships with children aged 0-17 years",
     "publisher": "WHO",
     "year": 2022,
-    "age_bands": ["13-18"]
+    "url": "https://www.who.int/publications-detail-redirect/9789240065505",
+    "age_bands": ["all"],
+    "pages": "all"
   },
-  "positive_discipline_general.pdf": {
-    "title": "Example document that applies to every age",
-    "publisher": "AAP",
-    "year": 2018,
-    "age_bands": ["all"]
+
+  "9789240025554-eng.pdf": {
+    "title": "Helping adolescents thrive toolkit",
+    "publisher": "WHO / UNICEF",
+    "year": 2021,
+    "url": "https://www.who.int/westernpacific/publications/i/item/9789240025554",
+    "sections": [
+      { "label": "Parent and caregiver strategies", "pages": "FILL-IN-FROM-INSPECT", "age_bands": ["13-18"] }
+    ]
+  },
+
+  "pakistan-parenting-tips-english.pdf": {
+    "title": "Pakistan Parenting Response: parenting tips",
+    "publisher": "Parenting for Lifelong Health / University of Oxford",
+    "year": 2022,
+    "url": "https://pakistanparenting.web.ox.ac.uk/",
+    "age_bands": ["all"],
+    "pages": "all"
   }
 }

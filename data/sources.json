@@ -1,0 +1,48 @@
+{
+  "iso_document_1.pdf": {
+    "title": "Parenting tips for coping in a crisis (Pakistan Parenting Response)",
+    "publisher": "Parenting for Lifelong Health (WHO, UNODC, University of Oxford)",
+    "year": "",
+    "url": "https://pakistanparenting.web.ox.ac.uk/",
+    "age_bands": [
+      "all"
+    ],
+    "pages": "all"
+  },
+  "iso_document_2.pdf": {
+    "title": "WHO guidelines on parenting interventions to prevent maltreatment and enhance parent-child relationships with children aged 0-17 years",
+    "publisher": "WHO",
+    "year": 2022,
+    "url": "https://www.who.int/publications-detail-redirect/9789240065505",
+    "age_bands": [
+      "all"
+    ],
+    "pages": "12-21, 27-53"
+  },
+  "iso_document_3.pdf": {
+    "title": "Helping adolescents thrive toolkit (Strategy 3: caregiver psychosocial interventions)",
+    "publisher": "WHO / UNICEF",
+    "year": 2021,
+    "url": "https://www.who.int/westernpacific/publications/i/item/9789240025554",
+    "sections": [
+      {
+        "label": "Strategy 3: caregiver interventions",
+        "pages": "80-99",
+        "age_bands": [
+          "13-18"
+        ]
+      }
+    ]
+  },
+  "iso_document_4.pdf": {
+    "title": "Nurturing care for early childhood development: a framework",
+    "publisher": "WHO / UNICEF / World Bank Group",
+    "year": 2018,
+    "url": "https://apps.who.int/iris/bitstream/handle/10665/272603/9789241514064-eng.pdf",
+    "age_bands": [
+      "0-2",
+      "3-5"
+    ],
+    "pages": "11-29"
+  }
+}
